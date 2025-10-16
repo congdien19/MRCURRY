@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Anime Project</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3>Admin Panel</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#users">User Management</a></li>
+                <li><a href="#content">Content Management</a></li>
+                <li><a href="#site-design">Site Design</a></li>
+                <li><a href="#settings">Settings</a></li>
+                <li><a href="../index.html">Back to Site</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span id="admin-name">Admin</span>
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Dashboard Overview -->
+                <div id="dashboard" class="section active">
+                    <h2>Dashboard Overview</h2>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3 id="total-users">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="total-anime">12</h3>
+                            <p>Total Anime</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>8</h3>
+                            <p>Total Categories</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>5</h3>
+                            <p>Total Blog Posts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Management -->
+                <div id="users" class="section">
+                    <h2>User Management</h2>
+                    <div class="table-container">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Users will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Content Management -->
+                <div id="content" class="section">
+                    <h2>Content Management</h2>
+                    
+                    <!-- Anime Management -->
+                    <div class="content-section">
+                        <h3>Anime Management</h3>
+                        <div class="table-container">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Episodes</th>
+                                        <th>Views</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="anime-table-body">
+                                    <!-- Anime will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <button class="btn btn-primary" id="add-anime-btn">Add New Anime</button>
+                    </div>
+                    
+                    <!-- Hero Slider Management -->
+                    <div class="content-section">
+                        <h3>Hero Slider Management</h3>
+                        <div class="table-container">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="hero-slider-table-body">
+                                    <!-- Hero items will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <button class="btn btn-primary" id="add-hero-btn">Add New Hero Item</button>
+                    </div>
+                </div>
+
+                <!-- Site Design Management -->
+                <div id="site-design" class="section">
+                    <h2>Site Design</h2>
+                    
+                    <!-- Logo Management -->
+                    <div class="content-section">
+                        <h3>Logo Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label for="logo-url">Logo Image URL</label>
+                                <input type="text" class="form-control" id="logo-url" placeholder="Enter logo image URL">
+                            </div>
+                            <button class="btn btn-success" id="update-logo-btn">Update Logo</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Color Theme Management -->
+                    <div class="content-section">
+                        <h3>Color Theme</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label for="primary-color">Primary Color</label>
+                                <input type="color" class="form-control" id="primary-color" value="#e53637">
+                            </div>
+                            <div class="form-group">
+                                <label for="secondary-color">Secondary Color</label>
+                                <input type="color" class="form-control" id="secondary-color" value="#000000">
+                            </div>
+                            <button class="btn btn-success" id="update-colors-btn">Update Colors</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer Management -->
+                    <div class="content-section">
+                        <h3>Footer Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label for="footer-text">Footer Text</label>
+                                <textarea class="form-control" id="footer-text" rows="3"></textarea>
+                            </div>
+                            <button class="btn btn-success" id="update-footer-btn">Update Footer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div id="settings" class="section">
+                    <h2>Settings</h2>
+                    <div class="settings-form">
+                        <h3>Admin Account Settings</h3>
+                        <form id="admin-settings-form">
+                            <div class="form-group">
+                                <label for="admin-email">Email</label>
+                                <input type="email" class="form-control" id="admin-email" placeholder="Admin Email">
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-password">New Password</label>
+                                <input type="password" class="form-control" id="admin-password" placeholder="New Password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirm-password" placeholder="Confirm Password">
+                            </div>
+                            <button type="submit" class="btn btn-success">Update Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Anime Modal -->
+    <div class="modal fade" id="animeModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="animeModalLabel">Add New Anime</h4>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="anime-form">
+                        <input type="hidden" id="anime-id">
+                        <div class="form-group">
+                            <label for="anime-title">Title</label>
+                            <input type="text" class="form-control" id="anime-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anime-category">Category</label>
+                            <input type="text" class="form-control" id="anime-category" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anime-episodes">Episodes</label>
+                            <input type="text" class="form-control" id="anime-episodes" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anime-views">Views</label>
+                            <input type="text" class="form-control" id="anime-views" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anime-image">Image URL</label>
+                            <input type="text" class="form-control" id="anime-image" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="save-anime-btn">Save Anime</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery-3.3.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>
